@@ -1,6 +1,6 @@
 # StemJSON
 
-*Generative UI for native mobile. AI agents write a whole feature as one JSON module (UI, data, logic, navigation), and the iOS and Android runtimes run it natively on SwiftUI and Jetpack Compose, offline.*
+*Generative UI for native mobile. AI agents write a whole feature as one JSON module (UI, data, logic, navigation), and the iOS and Android runtimes run it natively on SwiftUI and Jetpack Compose, offline. The same module runs in the browser with the web runtime.*
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/vkrychun/stem-examples-swift/main/docs/media/hero.gif" width="320" alt="A StemJSON module running natively on iPhone">
@@ -22,9 +22,9 @@ claude mcp add --transport http stemjson https://mcp.stemjson.com/mcp
 
 Setup for other clients: [stemjson.com/mcp](https://stemjson.com/mcp/)
 
-**On iPhone or iPad.** [StemStudio AI](https://stemjson.com/stemstudio/) ([App Store](https://apps.apple.com/app/id6758396701)) lets you describe a feature in plain language, have AI write the module, preview it on the same runtime, refine it with AI or in a JSON editor, and export a `.stem` module that runs on iOS and Android. You can use your own OpenAI or Anthropic key.
+**On iPhone or iPad.** [StemStudio AI](https://stemjson.com/stemstudio/) ([App Store](https://apps.apple.com/app/id6758396701)) lets you describe a feature in plain language, have AI write the module, preview it on the same runtime, refine it with AI or in a JSON editor, and export a `.stem` module that runs on iOS, Android and the web. You can use your own OpenAI or Anthropic key.
 
-**Ready-made modules.** The [StemJSON catalog](https://stemjson.com/catalog) lists complete modules built with AI and rendered natively. Browse by category, try one in StemStudio AI, then deliver it to your app.
+**Ready-made modules.** The [StemJSON catalog](https://stemjson.com/catalog) lists complete modules built with AI and rendered natively. Browse by category, try one in your browser or in StemStudio AI, then deliver it to your app.
 
 ---
 
@@ -34,8 +34,9 @@ Setup for other clients: [stemjson.com/mcp](https://stemjson.com/mcp/)
 |---|---|---|
 | iOS, iPadOS | [stem-runtime-swift](https://github.com/vkrychun/stem-runtime-swift) | Official. Native SwiftUI renderer. Swift Package (binary XCFramework). Proprietary SDK (separate license). |
 | Android | [stem-runtime-kotlin](https://github.com/vkrychun/stem-runtime-kotlin) | Official. Native Jetpack Compose renderer. `com.stemjson:stem-runtime-sdk`, Android 7.0 (API 24)+. Proprietary SDK (separate license). |
+| Web | [stem-runtime-web](https://github.com/vkrychun/stem-runtime-web) | Official. Renders a module as real page elements in the browser. npm package `@stemjson/runtime-web`, or a script tag from a CDN. Proprietary SDK (separate license). |
 
-Both runtimes implement the v1.2 language. The built-in repository and service kinds are runtime-specific; see §5.3 and §5.5 of the spec and each runtime's README.
+All three runtimes implement the v1.2 language. The built-in repository and service kinds are runtime-specific; see §5.3 and §5.5 of the spec and each runtime's README (for the web, its [guide](https://github.com/vkrychun/stem-runtime-web/blob/main/GUIDE.md)).
 
 Two common uses: server-driven UI (deliver modules from your backend) and AI-generated features inside an existing app.
 
@@ -45,6 +46,8 @@ Runnable examples, with features authored in StemJSON:
 |---|---|
 | iOS | [stem-examples-swift](https://github.com/vkrychun/stem-examples-swift): SwiftUI and UIKit hosts, plus a mixed native/StemJSON screen with bidirectional state. |
 | Android | [stem-examples-kotlin](https://github.com/vkrychun/stem-examples-kotlin): Jetpack Compose hosts, plus a mixed native/StemJSON screen with bidirectional state. |
+
+On the web, the projects in the [StemJSON catalog](https://stemjson.com/catalog/) run live on the web runtime.
 
 Independent implementations on other platforms are permitted under OWFa 1.0.
 
